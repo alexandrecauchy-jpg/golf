@@ -98,7 +98,7 @@ details { border-top: 1px solid #ffffff26; } summary { padding: 13px 4px; cursor
 <script>
 const VG = 0.9144, MIH = 0.44704, id = (n) => document.getElementById(n);
 const NOMS = { driver: 'Driver', bois: 'Bois', hybride: 'Hybride', fer: 'Fer', cocheur: 'Cocheur' };
-const nomBaton = (b) => { const m = /^([a-z]+)(\d*)$/.exec(b || ''); return m && NOMS[m[1]] ? NOMS[m[1]] + (m[2] ? ' ' + m[2] + (m[1] === 'cocheur' ? '°' : '') : '') : 'Non précisé'; };
+const nomBaton = (b) => { if (b === 'cocheur') return 'Pitching wedge'; const m = /^([a-z]+)(\d*)$/.exec(b || ''); return m && NOMS[m[1]] ? (m[1] === 'cocheur' ? m[2] + '°' : NOMS[m[1]] + (m[2] ? ' ' + m[2] : '')) : 'Non précisé'; };
 const el = (nom, enfants, props) => { const e = Object.assign(document.createElement(nom), props || {}); e.append(...[].concat(enfants === undefined ? [] : enfants).map((x) => x instanceof Node ? x : String(x))); return e; };
 const ent = (n) => Number.isFinite(n) ? new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 }).format(n) : '–';
 const moyenne = (l) => l.length ? l.reduce((a, b) => a + b, 0) / l.length : NaN;
